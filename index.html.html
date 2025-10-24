@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            padding: 80px 20px 60px;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.4em;
+            opacity: 0.95;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .heart-beat {
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+            font-size: 1.5em;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .counter {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .counter-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+
+        .counter-label {
+            font-size: 1em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .gallery {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .memory-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+            cursor: pointer;
+        }
+
+        .memory-card:nth-child(1) { animation-delay: 0.1s; }
+        .memory-card:nth-child(2) { animation-delay: 0.2s; }
+        .memory-card:nth-child(3) { animation-delay: 0.3s; }
+        .memory-card:nth-child(4) { animation-delay: 0.4s; }
+        .memory-card:nth-child(5) { animation-delay: 0.5s; }
+        .memory-card:nth-child(6) { animation-delay: 0.6s; }
+        .memory-card:nth-child(7) { animation-delay: 0.7s; }
+        .memory-card:nth-child(8) { animation-delay: 0.8s; }
+
+        .memory-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+
+        .memory-image {
+            width: 100%;
+            height: 280px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .memory-card:nth-child(2) .memory-image {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .memory-card:nth-child(3) .memory-image {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .memory-card:nth-child(4) .memory-image {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .memory-card:nth-child(5) .memory-image {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .memory-card:nth-child(6) .memory-image {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .memory-card:nth-child(7) .memory-image {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .memory-card:nth-child(8) .memory-image {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        .emoji-display {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .memory-card:hover .emoji-display {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .memory-content {
+            padding: 30px;
+            background: white;
+        }
+
+        .memory-title {
+            font-size: 1.6em;
+            color: #1e3c72;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .memory-date {
+            color: #7e22ce;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .memory-description {
+            color: #4b5563;
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+
+        .quote-section {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 50px 30px;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .quote-text {
+            font-size: 1.8em;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .quote-author {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 60px 20px;
+            font-size: 1.2em;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .footer-heart {
+            font-size: 2em;
+            display: block;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.1em;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .quote-text {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="content-wrapper">
+        <div class="hero">
+            <h1>Our Story <span class="heart-beat">💝</span></h1>
+            <p class="subtitle">A collection of moments that made my heart skip a beat</p>
+            <div class="counter">
+                <div class="counter-number" id="daysCounter">∞</div>
+                <div class="counter-label">Days of loving you</div>
+            </div>
+        </div>
+
+        <div class="gallery">
+            <div class="memory-card">
+                <div class="memory-image">
+                    <div class="emoji-display">💕</div>
+                </div>
+                <div class="memory-content">
+                    <div class="memory-title">The First Time I Saw You</div>
+                    <div class="memory-date">The beginning of everything</div>
+                    <div class="memory-description">
+                        I remember exactly how you looked, the way you laughed, how your eyes sparkled. In that moment, something changed in me. I didn't know it yet, but I was already falling for you.
+                    </div>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-image">
+                    <div class="emoji-display">🌙</div>
+                </div>
+                <div class="memory-content">
+                    <div class="memory-title">Late Night Conversations</div>
+                    <div class="memory-date">When 2AM felt like home</div>
+                    <div class="memory-description">
+                        We talked until the sun came up. About dreams, fears, silly things, deep things. Those nights taught me that I could share my whole self with you and you'd still be there, smiling.
+                    </div>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-image">
+                    <div class="emoji-display">🎭</div>
+                </div>
+                <div class="memory-content">
+                    <div class="memory-title">Our Inside Jokes</div>
+                    <div class="memory-date">Nobody else gets it but us</div>
+                    <div class="memory-description">
+                        The way we can make each other laugh with just a look or a word. These little moments of joy we've created together are treasures that only we share. It's our own secret language of love.
+                    </div>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-image">
+                    <div class="emoji-display">🌟</div>
+                </div>
+                <div class="memory-content">
+                    <div class="memory-title">When You Believed In Me</div>
+                    <div class="memory-date">Your faith changed everything</div>
+                    <div class="memory-description">
+                        There were times I doubted myself, but you never did. Your unwavering support gave me strength I didn't know I had. You make me want to be the best version of myself.
+                    </div>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-image">
+                    <div class="emoji-display">🎵</div>
+                </div>
+                <div class="memory-content">
+                    <div class="memory-title">Dancing In The Kitchen</div>
+                    <div class="memory-date">The simplest moments are the best</div>
+                    <div class="memory-description">
+                        No music needed, just us being silly and happy. These spontaneous moments of pure joy remind me that with you, I'm home. You turn ordinary days into extraordinary memories.
+                    </div>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-image">
+                    <div class="emoji-display">🌈</div>
+                </div>
+                <div class="memory-content">
+                    <div class="memory-title">After Every Storm</div>
+                    <div class="memory-date">We always find our way back</div>
+                    <div class="memory-description">
+                        We've had our challenges, but they only made us stronger. Learning to love through the hard times showed me that what we have is real, deep, and worth fighting for.
+                    </div>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-image">
+                    <div class="emoji-display">🎁</div>
+                </div>
+                <div class="memory-content">
+                    <div class="memory-title">Your Little Surprises</div>
+                    <div class="memory-date">The thoughtfulness that melts my heart</div>
+                    <div class="memory-description">
+                        Whether it's a note, a gesture, or just remembering the small things I mentioned - you make me feel seen and loved every single day. You're the most thoughtful person I know.
+                    </div>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-image">
+                    <div class="emoji-display">✨</div>
+                </div>
+                <div class="memory-content">
+                    <div class="memory-title">Every Single Day With You</div>
+                    <div class="memory-date">Past, present, and forever</div>
+                    <div class="memory-description">
+                        From the big adventures to quiet Sunday mornings, every moment matters. You've filled my life with so much love and happiness. I can't wait to create a million more memories with you.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quote-section">
+            <div class="quote-text">
+                "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine."
+            </div>
+            <div class="quote-author">— For you, always</div>
+        </div>
+
+        <div class="footer">
+            <span class="footer-heart">❤️</span>
+            <p>You are my favorite everything.</p>
+            <p style="margin-top: 15px; opacity: 0.9;">I love you more than words can say.</p>
+        </div>
+    </div>
+
+    <script>
+        // Create twinkling stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Optional: Add days counter if you want to set a start date
+        // Uncomment and set your start date
+        /*
+        const startDate = new Date('2024-01-01'); // Change to your actual date
+        const today = new Date();
+        const diffTime = Math.abs(today - startDate);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        document.getElementById('daysCounter').textContent = diffDays;
+        */
+    </script>
+</body>
+</html>
